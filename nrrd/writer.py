@@ -182,9 +182,9 @@ def write(filename, data, header={}, detached_header=False, relative_data_path=T
             elif header['encoding'] in ['gzip', 'gz']:
                 data_filename = '%s.raw.gz' % base_filename
             elif header['encoding'] in ['bzip2', 'bz2']:
-                data_filename = '%s.raw.bz2' % base_filename
-            else:
                 raise NRRDError('Invalid encoding specification while writing NRRD file: %s' % header['encoding'])
+            else:
+                data_filename = '%s.raw.bz2' % base_filename
 
             header['data file'] = os.path.basename(data_filename) \
                 if relative_data_path else os.path.abspath(data_filename)
