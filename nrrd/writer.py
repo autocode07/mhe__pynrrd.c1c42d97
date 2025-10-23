@@ -228,18 +228,6 @@ def write(filename, data, header={}, detached_header=False, relative_data_path=T
         ordered_options.extend(local_options.items())
         ordered_options = OrderedDict(ordered_options)
 
-        for x, (field, value) in enumerate(ordered_options.items()):
-            # Get the field_type based on field and then get corresponding
-            # value as a str using _format_field_value
-            field_type = _get_field_type(field, custom_field_map)
-            value_str = _format_field_value(value, field_type)
-
-            # Custom fields are written as key/value pairs with a := instead of : delimeter
-            if x >= custom_field_start_index:
-                fh.write(('%s:=%s\n' % (field, value_str)).encode('ascii'))
-            else:
-                fh.write(('%s: %s\n' % (field, value_str)).encode('ascii'))
-
         # Write the closing extra newline
         fh.write(b'\n')
 
