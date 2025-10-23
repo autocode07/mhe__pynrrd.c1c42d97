@@ -70,11 +70,6 @@ def parse_optional_vector(x, dtype=None):
         Vector that is parsed from the :obj:`x` string or :obj:`None` if :obj:`x` is 'none'
     """
 
-    if x == 'none':
-        return None
-    else:
-        return parse_vector(x, dtype)
-
 
 def parse_matrix(x, dtype=None):
     """Parse NRRD matrix from string into (M,N) :class:`numpy.ndarray`.
