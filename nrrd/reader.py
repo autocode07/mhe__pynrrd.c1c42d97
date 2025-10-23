@@ -394,15 +394,6 @@ def read_data(header, fh=None, filename=None):
 
         # Loop through the file and read a chunk at a time (see _READ_CHUNKSIZE why it is read in chunks)
         decompressed_data = b''
-        while True:
-            chunk = fh.read(_READ_CHUNKSIZE)
-
-            # If chunk is None, then file is at end, break out of loop
-            if not chunk:
-                break
-
-            # Decompress the data and add it to the decompressed data
-            decompressed_data += decompobj.decompress(chunk)
 
         # Byte skip is applied AFTER the decompression. Skip first x bytes of the decompressed data and parse it using
         # NumPy
